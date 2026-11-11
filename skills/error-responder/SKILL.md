@@ -10,7 +10,7 @@ description: "현재 작업 중인 코드베이스에서 크래시, 에러 로�
 - 수정은 재현 가능한 실패 조건을 좁힌 뒤 최소 패치로 시작합니다. 원인을 가리는 catch-all 처리나 광범위한 리팩토링은 마지막 수단으로만 제안합니다.
 
 ## 번들 레퍼런스
-- 로그가 길거나 원인 후보가 여러 개이거나 build/test/runtime/integration/deploy 실패를 재현·수정·검증까지 이어가야 하면 `references/debugging_triage_playbook.md`를 읽습니다.
+- 로그가 길거나 원인 후보가 여러 개이거나 간헐적·반복 장애, 원인이 불명확한 성능 회귀이면 `references/debugging_triage_playbook.md`를 읽습니다. 단순히 수정과 재검증이 필요하다는 이유로 상세 진단을 추가하지 않습니다.
 - 짧은 에러 메시지 해석이나 단일 원인이 명확한 실패에는 reference를 읽지 않고 본문 기준만 적용합니다.
 
 ## 프리앰블
