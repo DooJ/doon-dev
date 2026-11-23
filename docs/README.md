@@ -8,7 +8,7 @@
 
 | 묶음 | 스킬 | 언제 쓰는가 |
 |---|---|---|
-| 개발 루프 | `development-orchestrator`, `feature-analyzer`, `error-responder`, `code-reviewer`, `deprecation-migration` | 복합 개발, 기존 기능 파악, 오류·변경 검토 또는 단계적 전환이 필요할 때 |
+| 개발 루프 | `development-orchestrator`, `development-environment`, `feature-analyzer`, `error-responder`, `code-reviewer`, `deprecation-migration` | 복합 개발, 빌드·QA 환경과 임시 출력 관리, 기존 기능 파악, 오류·변경 검토 또는 단계적 전환이 필요할 때 |
 | 코드 가이드 | `code-commenting`, `android-architecture`, `kotlin-basics`, `interface-contract` | 주석·언어 관례 또는 공개 경계의 소비자 계약이 필요할 때 |
 | 코드베이스 지식 맵 | `codegraph` | Graphify·Archify 원본 배포와 프로젝트별 그래프·다이어그램·Obsidian 볼트를 관리할 때 |
 | 운영·품질 | `app-store-release`, `linear-qa`, `sentry-observability`, `runtime-observability`, `performance-diagnostics`, `quality-constraints` | QA·릴리스 관측, 운영 계측, 성능 진단 또는 큰 작업의 품질 기준선이 필요할 때 |

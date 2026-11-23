@@ -20,6 +20,10 @@
       "path": "skills/development-orchestrator"
     },
     {
+      "name": "development-environment",
+      "path": "skills/development-environment"
+    },
+    {
       "name": "deprecation-migration",
       "path": "skills/deprecation-migration"
     },
@@ -86,6 +90,7 @@
       "label": "개발 루프",
       "skills": [
         "development-orchestrator",
+        "development-environment",
         "feature-analyzer",
         "error-responder",
         "code-reviewer",
@@ -132,7 +137,7 @@
   ],
   "plugin": {
     "name": "doon-dev",
-    "version": "7.1.1",
+    "version": "7.2.1",
     "display_name": "DooN Development"
   }
 }
