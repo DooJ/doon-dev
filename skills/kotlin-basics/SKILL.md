@@ -1,6 +1,6 @@
 ---
 name: "kotlin-basics"
-description: 코틀린 프로젝트 개발, 리팩토링, 리뷰, 테스트 작성 시 준수해야 할 코딩 컨벤션, 타입/Null-safety/코루틴/컬렉션 활용, import 및 네이밍 가이드라인입니다.
+description: Kotlin 소스나 테스트 코드를 작성·수정·리뷰할 때 기존 컨벤션, 타입·null 안전성, 코루틴, 컬렉션, import와 네이밍을 확인합니다.
 ---
 # 핵심 기본 규칙
 

@@ -1,6 +1,6 @@
 ---
 name: "android-architecture"
-description: 안드로이드 앱, 모듈, 화면, ViewModel, Repository, DataSource, DI, 네비게이션, 오프라인 데이터 흐름 개발 및 리뷰 시 준수해야 할 클린 아키텍처와 생명주기 안전성 가이드라인입니다.
+description: Android의 모듈 경계, 화면 생명주기, 네비게이션, 상태·데이터 흐름, DI 구조를 설계·변경하거나 해당 구조를 리뷰할 때 적용합니다. 문자열 리소스의 문구만 바꾸는 작업은 기존 리소스 패턴을 따릅니다.
 ---
 # 안드로이드 특화 아키텍처 가이드라인
 
