@@ -1,6 +1,6 @@
 ---
 name: sentry-observability
-description: "Use when 프로젝트에 Sentry 관측을 새로 연결하거나 기존 연결을 기준선화할 때, 릴리스 후보·staging·production에서 반복 또는 회귀한 오류와 성능 문제를 사용자 상호작용 근거로 분류할 때, Sentry 사건을 중복 없는 Linear 이슈·Git 수정·릴리스 검증으로 이어갈 때. 단순 로컬 개발 오류 수정이나 일반 로그 분석만 요청한 경우는 제외합니다."
+description: "프로젝트의 Sentry 관측을 설정하거나 릴리스 후보·staging·production의 반복·회귀 사건과 고영향 단건을 분류할 때, Sentry 사건을 Linear 이슈·Git 수정·릴리스 검증으로 이어갈 때 사용합니다. 단순 로컬 개발 오류 수정이나 일반 로그 분석만 요청한 경우는 제외합니다."
 ---
 
 # Sentry 관측 운영
@@ -23,7 +23,7 @@ Sentry를 릴리스 이후 실제 동작을 관측하는 원본으로 사용하�
 ## 발동과 제외
 
 - 신규 또는 기존 프로젝트에서 Sentry 도입·연결·릴리스 관측 운영을 사용자가 승인한 경우 발동한다.
-- 릴리스 후보(RC), staging, production에서 의도하지 않은 오류·크래시·성능 저하가 반복되거나 회귀했을 때 발동한다.
+- 릴리스 후보(RC), staging, production에서 오류·크래시·성능 저하가 반복·회귀하거나 단건으로도 영향이 클 때 발동한다.
 - 릴리스별 오류율, 영향 사용자, 사용자 상호작용 흐름을 확인해 수정 업무로 판정하려 할 때 발동한다.
 - 단순 로컬 개발 중 컴파일 오류, 테스트 실패, 구현 중 바로 고친 실수에는 `error-responder` 또는 일반 구현 루프를 사용한다. 개발 중 오류마다 운영 리포트를 만들지 않는다.
 - `development` event는 로컬 진단에 사용할 수 있지만, 사용자가 별도 승인하지 않은 한 운영 incident 후보·알림·Linear 생성 입력에서 제외한다.
@@ -37,7 +37,7 @@ Notion·Git·Linear 연결형 전달 승인과 Sentry telemetry 승인을 분리
 1. 실제 배포되는 runtime 표면을 식별한다. 독립적으로 릴리스되는 웹 frontend, backend, Android, iOS, desktop, worker는 별도 Sentry project 후보로 본다.
 2. 저장소 하나당 project 하나를 기계적으로 만들지 않는다. 같은 release lifecycle과 접근 권한을 공유하는 표면만 합친다.
 3. 기존 Sentry organization·project를 먼저 검색하고, 정확히 일치하면 재사용한다. 여러 후보가 있으면 생성·변경 전에 사용자를 확인한다.
-4. SDK 도입, 외부 event 전송, Session Replay, 개인정보 처리 범위를 설명하고 명시 승인을 받는다.
+4. SDK 도입·외부 전송·개인정보 처리와 선택 수집인 breadcrumb·Session Replay의 범위를 설명한다. 관측만 할지, 반복·회귀와 결제 실패·데이터 손상 같은 고영향 단건을 Linear 후보로 기록할지도 구분한다. 기존 결정을 재사용하고 누락되거나 변경된 범위만 한 번 확인한다.
 5. 신규 프로젝트는 첫 배포 준비 시점부터, 기존 프로젝트는 활성화 시점의 Git branch·HEAD·release·environment를 기준선으로 삼는다. 과거 event와 해결 이슈를 Linear에 소급 생성하지 않는다.
 
 ## 릴리스 계측 계약
@@ -66,9 +66,11 @@ Sentry event 수집과 업무 보고를 같은 것으로 취급하지 않는다.
 - 성능 저하가 합의한 SLO 또는 release 기준을 벗어남
 - 외부 장애가 지속되거나 내부 retry·fallback·오류 UX 개선이 필요함
 
-프로젝트별 임계치와 관찰 시간은 서비스 중요도·트래픽·기존 SLO에서 정하며 임의의 숫자를 만들지 않는다. 임계치가 없으면 영향과 반복 근거를 제시해 사용자 판정을 요청한다.
+프로젝트별 임계치와 관찰 시간은 서비스 중요도·트래픽·기존 SLO에서 정한다. 반복 여부만으로 판단해야 하는데 임계치가 없으면 영향과 반복 근거를 제시해 사용자 판정을 요청한다. 이미 확인된 회귀나 고영향 단건은 반복 기준과 독립적으로 판정한다.
 
 ## 중복 제거와 canonical incident
+
+이하 Linear 생성·갱신·재개는 승인된 프로젝트와 사건 범위에만 적용한다. 관측만 승인됐으면 사건 근거와 판정만 보고한다.
 
 - 기본 identity는 Sentry issue/group ID와 조직·프로젝트를 합친 `sentry:{organization}:{project}:{issue_id}`다.
 - Sentry grouping이 한 원인을 과도하게 나누거나 합친 근거가 있을 때만 fingerprint를 조정한다. exception type, 최상위 first-party frame, 정규화된 error code, provider·operation 같은 안정된 값을 사용한다.
@@ -106,8 +108,9 @@ Sentry event 수집과 업무 보고를 같은 것으로 취급하지 않는다.
 ## Sentry → Linear → Git → 릴리스 상태
 
 1. Sentry 후보를 canonical incident로 dedupe하고 `internal|external|mixed|unknown`으로 분류한다.
-2. 임계치 또는 고영향 조건을 충족하면 대상 Linear 프로젝트에 `Triage` 후보 기록을 한 번만 만들거나 기존 후보를 갱신하고 사용자에게 근거와 함께 알린다. 사용자 확인 전에는 수정 업무가 아니다.
-3. 사용자가 이슈로 확인하면 수정 업무로 승격해 `Todo`/`Backlog`에서 `In Progress`로 전환하고 수정 계획 코멘트를 남긴다. 아니라고 판단하면 이유를 남기고 `Canceled`로 바꾼다.
+2. 승인된 사건 후보는 대상 Linear 프로젝트에 `Triage`로 한 번만 기록하거나 기존 후보를 갱신하고 사용자에게 근거와 함께 알린다. 사용자 확인 전에는 수정 업무가 아니다.
+3. 사용자가 이슈로 확인하면 `Todo` 또는 `Backlog`에 둔다. “맞아, 수정은 다음 버전에”처럼 착수를 미뤘다면 그 시점을 기록한다. 이슈가 아니라고 판단하면 이유를 남기고 `Canceled`로 바꾼다.
+   - 사용자 지시에 따라 실제 수정에 착수할 때만 `In Progress`로 전환하고 수정 계획을 남긴다. 확인과 즉시 수정 지시를 함께 받았다면 재질문 없이 진행한다.
 4. 수정은 하나의 주 Linear 이슈 단위로 분리해 commit/PR에 연결한다. 로컬 테스트와 QA 결과를 코멘트한다.
 5. 로컬 검증만 통과한 Sentry-origin 이슈는 `In Review`, `Ready for Release` 또는 팀의 가까운 상태에 둔다.
 6. 목표 release·environment의 deploy marker, symbolication, 통제된 재현/회귀 테스트, 합의한 관찰 시간 동안의 재발 여부라는 릴리스 관측 근거가 생기기 전에는 `Done`으로 바꾸지 않는다.
