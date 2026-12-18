@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light;
+  --primary: #465dc1;
+  --primary-hover: #394ca3;
+  --ink: #20283b;
+  --muted: #606b84;
+  --line: #dfe4ee;
+  --soft: #f1f4fc;
+  --paper: #f6f8fc;
+  --canvas: #eceff5;
+  --frame-w: 300px;
+  --thumb-h: 188px;
+  font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: var(--paper); overflow: hidden; }
+button { font: inherit; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 20; padding: 8px 12px; background: white; }
+
+.flow-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 65px; padding: 8px 20px; background: white; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; text-decoration: none; }
+.brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: var(--primary); color: white; font: 750 12px/1 ui-monospace, monospace; }
+
+.flow-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 20px; background: white; border-bottom: 1px solid var(--line); }
+.flow-roles, .flow-zoom { display: flex; align-items: center; gap: 4px; }
+.flow-label { margin-inline-end: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.flow-toolbar button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); font-size: 13px; font-weight: 650; cursor: pointer; }
+.flow-toolbar button:hover { border-color: #aebceb; background: var(--soft); }
+.flow-toolbar button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: white; }
+.flow-toolbar button:focus-visible, .frame:focus-visible, .flow-canvas:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+#zoom-value { min-width: 64px; font-variant-numeric: tabular-nums; }
+.flow-summary { flex: 1; margin: 0; color: var(--muted); font-size: 13px; }
+
+.flow-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.flow-canvas { position: relative; overflow: hidden; background-color: var(--canvas); background-image: radial-gradient(#cdd3df 1px, transparent 1px); background-size: 20px 20px; cursor: grab; touch-action: none; }
+.flow-canvas.dragging { cursor: grabbing; }
+.flow-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.flow-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); }
+.flow-loading[hidden] { display: none; }
+
+.lane-title { position: absolute; margin: 0; color: var(--muted); font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.lane-title small { display: block; font-size: 12px; font-weight: 600; }
+.lane-box { position: absolute; z-index: 0; border: 1px dashed #c6cddb; border-radius: 12px; background: #ffffff59; pointer-events: none; }
+
+.frame { position: absolute; z-index: 2; display: block; width: var(--frame-w); padding: 0; border: 1px solid #d5dbe7; border-radius: 8px; background: white; color: inherit; text-align: start; box-shadow: 0 1px 2px #20283b14, 0 4px 14px #20283b0d; cursor: pointer; transition: opacity .15s, box-shadow .15s, border-color .15s; }
+.frame:hover { border-color: #aebceb; box-shadow: 0 2px 4px #20283b1a, 0 10px 24px #20283b17; }
+.frame-thumb, .frame-head { display: block; }
+.frame-head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.frame-id { color: var(--primary); font: 750 13px/1 ui-monospace, monospace; }
+.frame-title { flex: 1; overflow: hidden; font-size: 14px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.frame-thumb { position: relative; height: var(--thumb-h); overflow: hidden; border-radius: 0 0 8px 8px; background: var(--paper); }
+.frame-thumb iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform: scale(calc(300 / 1280)); transform-origin: 0 0; pointer-events: none; }
+.frame-thumb .no-preview { display: grid; place-items: center; height: 100%; padding: 16px; color: var(--muted); font-size: 13px; text-align: center; }
+.frame .home-badge { position: absolute; top: -26px; left: 0; padding: 3px 8px; border-radius: 4px; background: var(--ink); color: white; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.frame.selected { border-color: var(--primary); box-shadow: 0 0 0 3px #465dc140, 0 10px 24px #20283b17; }
+.frame.dim { opacity: .28; }
+.frame.out-of-role { opacity: .14; pointer-events: none; }
+
+.stage-chip { display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid #c9d3f2; border-radius: 4px; background: var(--soft); color: #34479b; font-size: 11px; font-weight: 750; }
+.stage-chip[data-stage="후속"] { border-color: #e2d2b7; background: #fbf5ea; color: #7a5219; }
+.stage-chip[data-stage="선행"] { border-color: #b8d9cd; background: #eaf6f1; color: #1d5f4d; }
+
+.flow-edges { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.flow-edges path { fill: none; stroke: #9aa6bf; stroke-linecap: round; transition: opacity .15s, stroke .15s; }
+.flow-edges path.hot-out { stroke: var(--primary); opacity: 1; }
+.flow-edges path.hot-in { stroke: #2f7d6a; opacity: 1; }
+.flow-edges path.home { stroke: var(--ink); stroke-dasharray: 8 6; }
+.flow-edges.focused path:not(.hot-out, .hot-in) { opacity: .1; }
+.flow-edges path.hidden { display: none; }
+
+.flow-panel { overflow: auto; padding: 20px; background: white; border-inline-start: 1px solid var(--line); }
+.flow-panel h2 { margin: 0 0 6px; font-size: 20px; }
+.flow-panel h3 { margin: 22px 0 8px; font-size: 14px; }
+.flow-panel p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.panel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.panel-meta .frame-id { font-size: 14px; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.panel-actions a, .panel-actions button { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--primary); font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.panel-actions .primary { border-color: var(--primary); background: var(--primary); color: white; }
+.route-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.route-list button { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+.route-list button:hover { border-color: #aebceb; background: var(--soft); }
+.route-list strong { font-weight: 750; }
+.route-list .route-when, .route-list .route-action { grid-column: 1 / -1; }
+.route-list .route-when { color: var(--muted); }
+.route-list .route-action { color: var(--muted); font: 600 11px/1.4 ui-monospace, monospace; }
+.route-empty { color: var(--muted); font-size: 13px; }
+.flow-legend { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.flow-legend li { display: flex; align-items: center; gap: 8px; }
+.legend-line { width: 28px; height: 0; border-top: 2px solid #9aa6bf; }
+
+.flow-preview { width: min(1320px, 96vw); max-width: none; height: min(900px, 92vh); max-height: none; padding: 0; border: 0; border-radius: 10px; box-shadow: 0 24px 64px #20283b40; }
+.flow-preview::backdrop { background: #20283b8c; }
+.flow-preview[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.flow-preview header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.flow-preview h2 { flex: 1; margin: 0; font-size: 16px; }
+.flow-preview a, .flow-preview button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--primary); font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+.flow-preview-body { position: relative; overflow: hidden; background: var(--paper); }
+.flow-preview iframe { width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 900px) {
+  .flow-workspace { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .flow-panel { max-height: 38vh; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame, .flow-edges path { transition: none; }
+}
+
+/* 화면 안에서 여는 팝업. 화면과 같은 프레임으로 부모 화면 아래에 두고 팝업이 열린 화면을 보여준다. */
+.frame.popup.selected { border-color: #7d6aa8; box-shadow: 0 0 0 3px #7d6aa840, 0 10px 24px #20283b17; }
+.popup-chip { display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid #cfc5e6; border-radius: 4px; background: #f3f0fa; color: #5d4a8f; font-size: 11px; font-weight: 750; }
+.popup-wait { position: absolute; inset: 0; display: grid; place-items: center; background: #f3f1f8; color: var(--muted); font-size: 13px; }
+.flow-edges path.edge-popup { stroke: #7d6aa8; stroke-dasharray: 5 4; }
+.legend-popup { width: 28px; height: 0; border-top: 2px dashed #7d6aa8; }
+
+/* 선택한 화면의 이동별 색. 오른쪽 목록에 올리면 해당 연결선과 버튼만 강조한다. */
+.route-list .swatch { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 2px; background: var(--edge-color); vertical-align: 0; }
+.route-list li[style] button { border-color: color-mix(in srgb, var(--edge-color) 35%, var(--line)); }
+.route-list li.hover button { border-color: var(--edge-color); background: color-mix(in srgb, var(--edge-color) 9%, white); box-shadow: 0 0 0 2px color-mix(in srgb, var(--edge-color) 30%, transparent); }
+.flow-edges path.edge-hover { stroke-width: 5; opacity: 1 !important; }
+.flow-edges.hovering path.hot-out:not(.edge-hover), .flow-edges.hovering path.hot-in:not(.edge-hover) { opacity: .18; }
+.frame.expanded { z-index: 4; box-shadow: 0 0 0 3px #465dc140, 0 18px 40px #20283b33; }

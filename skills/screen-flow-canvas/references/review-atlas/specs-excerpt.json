@@ -1,0 +1,114 @@
+{
+ "screens": [
+  {
+   "id": "O05",
+   "title": "브랜드 보고서",
+   "purpose": "본사는 공통 불편과 특정 지점에 집중된 사례를 구분하고 우수한 지점과 권역의 강점을 살핍니다.",
+   "delivery": {
+    "stage": "메인"
+   },
+   "contracts": [
+    {
+     "id": "O05-E1",
+     "destinations": []
+    },
+    {
+     "id": "O05-E2",
+     "destinations": [
+      {
+       "when": "권역 이름 선택",
+       "screen": "O06"
+      },
+      {
+       "when": "지점 이름 선택",
+       "screen": "O04"
+      },
+      {
+       "when": "연결된 원문 상세 선택",
+       "screen": "C02"
+      },
+      {
+       "when": "랭킹 또는 유보 목록 선택",
+       "screen": "O03"
+      }
+     ]
+    },
+    {
+     "id": "O05-E3",
+     "destinations": []
+    }
+   ]
+  },
+  {
+   "id": "O06",
+   "title": "권역 보고서",
+   "purpose": "슈퍼바이저는 다른 권역과 비교해 담당 지점의 강점과 점검 사유를 읽고 방문 순서를 정합니다.",
+   "delivery": {
+    "stage": "메인"
+   },
+   "contracts": [
+    {
+     "id": "O06-E1",
+     "destinations": []
+    },
+    {
+     "id": "O06-E2",
+     "destinations": [
+      {
+       "when": "방문 우선 지점이나 완료 이력에서 점검표 열기",
+       "screen": "O10"
+      },
+      {
+       "when": "담당 지점 비교 보기",
+       "screen": "O01"
+      }
+     ]
+    },
+    {
+     "id": "O06-E3",
+     "destinations": []
+    }
+   ]
+  },
+  {
+   "id": "O10",
+   "title": "방문 점검 보고서",
+   "purpose": "슈퍼바이저는 여러 항목의 원문과 현장 질문을 대조하고 점주와 합의한 변경 사항을 다시 확인합니다.",
+   "delivery": {
+    "stage": "메인"
+   },
+   "contracts": [
+    {
+     "id": "O10-E1",
+     "destinations": [
+      {
+       "when": "대상 미선택 시 권역 보고서 열기",
+       "screen": "O06"
+      },
+      {
+       "when": "연결된 원문 상세 보기",
+       "screen": "C02"
+      }
+     ]
+    },
+    {
+     "id": "O10-E2",
+     "destinations": [
+      {
+       "when": "같은 지점 매장 보고서 보기",
+       "screen": "O07"
+      },
+      {
+       "when": "권역 보고서로 돌아갈 때",
+       "screen": "O06"
+      }
+     ]
+    },
+    {
+     "id": "O10-E3",
+     "destinations": []
+    }
+   ]
+  }
+ ]
+}

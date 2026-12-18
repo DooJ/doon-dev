@@ -78,6 +78,10 @@
     {
       "name": "app-store-release",
       "path": "skills/app-store-release"
+    },
+    {
+      "name": "screen-flow-canvas",
+      "path": "skills/screen-flow-canvas"
     }
   ],
   "runtime_contract": {
@@ -94,7 +98,8 @@
         "feature-analyzer",
         "error-responder",
         "code-reviewer",
-        "deprecation-migration"
+        "deprecation-migration",
+        "screen-flow-canvas"
       ]
     },
     {
@@ -137,7 +142,7 @@
   ],
   "plugin": {
     "name": "doon-dev",
-    "version": "7.3.3",
+    "version": "7.4.0",
     "display_name": "DooN Development"
   }
 }

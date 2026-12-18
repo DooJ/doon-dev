@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Atlas | 화면 흐름</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/portal-nav.css">
+<link rel="stylesheet" href="flow.css">
+<script type="module" src="flow.js"></script>
+</head>
+<body>
+<a class="skip" href="#flow-canvas">캔버스로 이동</a>
+<header class="flow-header">
+  <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true">RA</span><span>Review Atlas<small>화면 흐름</small></span></a>
+  <nav class="portal-nav" aria-label="서비스 자료">
+    <a href="/index.html">서비스 기획안</a>
+    <a href="/design/index.html">디자인 시안</a>
+    <a href="/design-guide/index.html">디자인 가이드</a>
+    <a href="/storyboard/index.html">스토리보드</a>
+    <a href="/wireframe/index.html">프로젝트 와이어프레임</a>
+    <a href="/flow/index.html" aria-current="page">화면 흐름</a>
+  </nav>
+</header>
+<div class="flow-toolbar" role="toolbar" aria-label="캔버스 보기">
+  <div class="flow-roles" role="group" aria-label="역할별 흐름">
+    <span class="flow-label">역할</span>
+    <button type="button" data-role="all" aria-pressed="true">전체</button>
+    <button type="button" data-role="admin" aria-pressed="false">어드민</button>
+    <button type="button" data-role="hq" aria-pressed="false">본사</button>
+    <button type="button" data-role="supervisor" aria-pressed="false">슈퍼바이저</button>
+    <button type="button" data-role="owner" aria-pressed="false">점주</button>
+  </div>
+  <p class="flow-summary" id="flow-summary" aria-live="polite"></p>
+  <div class="flow-zoom" role="group" aria-label="확대·축소">
+    <button type="button" data-zoom="out" aria-label="축소">−</button>
+    <button type="button" data-zoom="reset" id="zoom-value" aria-label="100%로 보기">100%</button>
+    <button type="button" data-zoom="in" aria-label="확대">+</button>
+    <button type="button" data-zoom="fit">화면 맞춤</button>
+  </div>
+</div>
+<div class="flow-workspace">
+  <main class="flow-canvas" id="flow-canvas" tabindex="0" aria-label="화면 흐름 캔버스. 끌어서 이동하고 Ctrl 또는 ⌘와 휠로 확대합니다.">
+    <div class="flow-stage" id="flow-stage">
+      <svg class="flow-edges" id="flow-edges" aria-hidden="true"></svg>
+      <div id="flow-frames"></div>
+    </div>
+    <p class="flow-loading" id="flow-loading">화면 명세를 불러오는 중입니다.</p>
+  </main>
+  <aside class="flow-panel" id="flow-panel" aria-label="선택한 화면">
+    <div class="flow-panel-empty">
+      <h2>화면을 선택하세요</h2>
+      <p>프레임을 누르면 들어오는 흐름과 나가는 흐름이 강조되고, 이동 조건과 동작 ID를 여기에서 읽을 수 있습니다. 두 번 누르면 실제 와이어프레임을 크게 열어 조작합니다.</p>
+      <ul class="flow-legend">
+        <li><span class="stage-chip" data-stage="선행">선행</span>PoC로 먼저 확인</li>
+        <li><span class="stage-chip" data-stage="메인">메인</span>제품 개발 범위</li>
+        <li><span class="stage-chip" data-stage="후속">후속</span>보완 단계</li>
+        <li><span class="legend-line"></span>화면 이동 · 굵을수록 이동 동작이 많음</li>
+        <li><span class="legend-popup"></span><span class="popup-chip">팝업</span>화면 안에서 열고 닫으면 돌아옴</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+<dialog class="flow-preview" id="flow-preview" aria-labelledby="preview-title">
+  <header>
+    <h2 id="preview-title"></h2>
+    <a id="preview-open" target="_blank" rel="noopener">새 탭에서 열기</a>
+    <button type="button" id="preview-close">닫기</button>
+  </header>
+  <div class="flow-preview-body"><iframe id="preview-frame" title="와이어프레임 미리보기"></iframe></div>
+</dialog>
+</body>
+</html>
